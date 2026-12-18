@@ -1,0 +1,103 @@
+{
+  "protocol": "Existing unmodified runner baseline on public validation only; no holdout scoring",
+  "rows": 2468,
+  "metrics": {
+    "full_model": {
+      "auc": 0.8327139861128509,
+      "brier": 0.24790027742956666
+    },
+    "majority_prior": {
+      "auc": 0.5,
+      "brier": 0.22827952184584274
+    },
+    "calendar_identity": {
+      "auc": 0.5101641068690771,
+      "brier": 0.23498036574002323
+    }
+  },
+  "by_year": {
+    "2017": {
+      "rows": 86,
+      "positive_rate": 0.19767441860465115,
+      "metrics": {
+        "full_model": {
+          "auc": 0.8043478260869565,
+          "brier": 0.16635889651689825
+        },
+        "majority_prior": {
+          "auc": 0.5,
+          "brier": 0.2010051505121078
+        },
+        "calendar_identity": {
+          "auc": 0.46121057118499575,
+          "brier": 0.2055383567219641
+        }
+      }
+    },
+    "2018": {
+      "rows": 679,
+      "positive_rate": 0.6612665684830633,
+      "metrics": {
+        "full_model": {
+          "auc": 0.928759562312385,
+          "brier": 0.09417989371351423
+        },
+        "majority_prior": {
+          "auc": 0.5,
+          "brier": 0.29038445044209643
+        },
+        "calendar_identity": {
+          "auc": 0.44463058003292333,
+          "brier": 0.37861481561735083
+        }
+      }
+    },
+    "2019": {
+      "rows": 1178,
+      "positive_rate": 0.3098471986417657,
+      "metrics": {
+        "full_model": {
+          "auc": 0.6893696608198958,
+          "brier": 0.3371097102227643
+        },
+        "majority_prior": {
+          "auc": 0.5,
+          "brier": 0.22263175603928811
+        },
+        "calendar_identity": {
+          "auc": 0.6207956326138603,
+          "brier": 0.19800169705991366
+        }
+      }
+    },
+    "2020": {
+      "rows": 525,
+      "positive_rate": 0.011428571428571429,
+      "metrics": {
+        "full_model": {
+          "auc": 0.5897559409120103,
+          "brier": 0.2599002535653806
+        },
+        "majority_prior": {
+          "auc": 0.5,
+          "brier": 0.16509746001339753
+        },
+        "calendar_identity": {
+          "auc": 0.49983943481053306,
+          "brier": 0.13700911433815027
+        }
+      }
+    }
+  },
+  "majority_accuracy": 0.6608589951377634,
+  "calendar_identity_unseen_rows": 0,
+  "persistence": "Not applicable; see construction notes",
+  "limitations": [
+    "No uncertainty interval; observed differences do not establish universal headroom"
+  ],
+  "runner_files": {
+    "train.py": "a3c6bcf13735bc85c52129ded68f839090dffdc266ebc3810dc61b2e6ea5e7e8",
+    "validate.py": "b597e7f84fed614e64b4a86fbecbd6ec0145916a24d0d221a796586976418e7b",
+    "validate.sh": "3f06ca48f11c2e05d331b4d8394284925de660c1d4b086d2f8243959e83b7e6d"
+  }
+}

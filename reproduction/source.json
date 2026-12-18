@@ -1,0 +1,134 @@
+{
+  "construction": {
+    "access_recipe": "Download the single CSV from the publisher resource URL with source_io.fetch(url, cache, name); read it with pandas.read_csv using dtype=str and keep_default_na=False. Parse INSPECTION_DATE and INVESTIGATION_CLOSURE_DATE with pandas.to_datetime(errors='coerce'). Keep rows with a valid inspection date, non-empty INVESTIGATION_ID and non-null closure date; select the earliest inspection per investigation with INSPECTION_ID as tie-break; require at least one non-null NUM_OF_VIOLATIONS and label the investigation maximum greater than zero. Preserve blanks; derive ASSOCIATED_WR_COUNT by splitting ASSOCIATED_WR_TO_INV on commas and counting non-empty IDs, leaving blank raw text missing. Apply the fixed chronological splits and embargoes.",
+    "expected_size": "Observed: 10,677 inspection rows, 10,298 unique investigations, 9,199 investigations with a non-null closure date, and 3,818 positive investigations (41.5%) among closed investigations; date range 1961-05-18 to 2025-08-01.",
+    "format": "CSV single flat file, about 5.4 MB, 10,677 rows and 46 columns.",
+    "source_examples": "Preview rows show INVESTIGATION_TYPE values 'Unauthorized Diversion', 'Compliance' and 'Revocation - Voluntary'; NUM_OF_VIOLATIONS values 0, 1 and 2; INSPECTION_METHOD 'Field' or null; POI_COUNTY_1 values 'Sonoma', 'Napa' and 'San Joaquin'."
+  },
+  "dataset_id": "ca-water-rights-inspection-violations",
+  "evidence": [
+    {
+      "claim": "The dataset is published by the California State Water Resources Control Board and is a frozen, discontinued snapshot.",
+      "quote": "This dataset hasn't been updated since July 2025, and it no longer matches the State Water Board's current water rights records.",
+      "url": "https://data.ca.gov/@california-state-water-resources-control-board/california-water-rights-inspections"
+    },
+    {
+      "claim": "The published CSV resource has 10,677 rows.",
+      "quote": "10,677",
+      "url": "https://data.ca.gov/@california-state-water-resources-control-board/california-water-rights-inspections/r/33c5f7f4-a6eb-4010-8612-4d3217cc7a6c"
+    },
+    {
+      "claim": "NUM_OF_VIOLATIONS is defined as the number of violations associated with the investigation and the inspection record.",
+      "quote": "Number of Violations associated with the investigation and the inspection record",
+      "url": "https://data.ca.gov/@california-state-water-resources-control-board/california-water-rights-inspections/r/dfdb27ec-9cbf-427d-b661-2c7eb61e40eb"
+    },
+    {
+      "claim": "INVESTIGATION_TYPE is recorded for each inspection and includes values such as Complaint, Compliance and Unauthorized Diversion.",
+      "quote": "Type of Investigation associated with the inspection",
+      "url": "https://data.ca.gov/@california-state-water-resources-control-board/california-water-rights-inspections/r/dfdb27ec-9cbf-427d-b661-2c7eb61e40eb"
+    },
+    {
+      "claim": "The publisher designates the dataset Other (Public Domain) and states that there are no restrictions on public use.",
+      "quote": "No restrictions on public use",
+      "url": "https://publish.data.ca.gov/api/3/action/package_show?id=7bc64fdf-19a2-4fc2-bc97-352b5ec9d9a2"
+    }
+  ],
+  "limitations": [
+    "The publisher has discontinued the file, has not updated it since July 2025, and says it will be removed in the near future; freeze a local copy and record the download date and SHA-256.",
+    "An investigation can have multiple inspections; the earliest-inspection dedupe is required to avoid within-investigation leakage.",
+    "NUM_OF_VIOLATIONS is investigation-level and is not necessarily attributable to the specific inspection.",
+    "Some records are incomplete or not QA/QC'd, and narrative fields are free text.",
+    "Investigator names and narrative summaries exist; exclude them and do not use them as features.",
+    "The early years are sparse; most events are concentrated in 2014-2025.",
+    "Water-right type and status attributes live in separate flat files; the first release should stay within the inspection file rather than add a join."
+  ],
+  "reason": "The California State Water Resources Control Board publishes a 10,677-row inspection CSV with a field-level data dictionary, a stable investigation-level outcome, and an 'Other (Public Domain)' designation; 10,298 investigations are represented and 3,968 (38.5%) have at least one violation. The material caveat is that the publisher has frozen the file (last update July 2025) and says it will be removed, so a local snapshot with a recorded hash is required.",
+  "source": {
+    "attribution": "California State Water Resources Control Board",
+    "citation": "California State Water Resources Control Board. (2021). DISCONTINUED - California Water Rights Inspections.",
+    "documentation_url": "https://data.ca.gov/@california-state-water-resources-control-board/california-water-rights-inspections/r/dfdb27ec-9cbf-427d-b661-2c7eb61e40eb",
+    "license": "Other (Public Domain)",
+    "publisher": "California State Water Resources Control Board, Division of Water Rights",
+    "redistribution": true,
+    "terms_excerpt": "No restrictions on public use",
+    "terms_url": "https://data.ca.gov/@california-state-water-resources-control-board/california-water-rights-inspections",
+    "urls": [
+      "https://publish.data.ca.gov/dataset/7bc64fdf-19a2-4fc2-bc97-352b5ec9d9a2/resource/33c5f7f4-a6eb-4010-8612-4d3217cc7a6c/download/water-rights-inspections.csv"
+    ]
+  },
+  "task": {
+    "decision_user": "California State Water Resources Control Board, Division of Water Rights enforcement staff",
+    "features": [
+      {
+        "availability": "Recorded at investigation start and carried on the inspection record; current snapshot field, historical at-event completeness assumed.",
+        "evidence_url": "https://data.ca.gov/@california-state-water-resources-control-board/california-water-rights-inspections/r/dfdb27ec-9cbf-427d-b661-2c7eb61e40eb",
+        "meaning": "Type of investigation associated with the inspection, such as Complaint, Compliance, Unauthorized Diversion, Revocation or Curtailment.",
+        "name": "INVESTIGATION_TYPE"
+      },
+      {
+        "availability": "Recorded at the inspection; blank values preserved.",
+        "evidence_url": "https://data.ca.gov/@california-state-water-resources-control-board/california-water-rights-inspections/r/dfdb27ec-9cbf-427d-b661-2c7eb61e40eb",
+        "meaning": "Field or office inspection method.",
+        "name": "INSPECTION_METHOD"
+      },
+      {
+        "availability": "Known at the inspection; blanks preserved and not imputed to zero.",
+        "evidence_url": "https://data.ca.gov/@california-state-water-resources-control-board/california-water-rights-inspections/r/dfdb27ec-9cbf-427d-b661-2c7eb61e40eb",
+        "meaning": "Number of points of investigation associated with the investigation.",
+        "name": "NUM_POI"
+      },
+      {
+        "availability": "Known at the inspection; blanks preserved.",
+        "evidence_url": "https://data.ca.gov/@california-state-water-resources-control-board/california-water-rights-inspections/r/dfdb27ec-9cbf-427d-b661-2c7eb61e40eb",
+        "meaning": "County of the first point of investigation.",
+        "name": "POI_COUNTY_1"
+      },
+      {
+        "availability": "Known at the inspection; blanks preserved.",
+        "evidence_url": "https://data.ca.gov/@california-state-water-resources-control-board/california-water-rights-inspections/r/dfdb27ec-9cbf-427d-b661-2c7eb61e40eb",
+        "meaning": "Waterbody or source of the first point of investigation.",
+        "name": "POI_SOURCE_1"
+      },
+      {
+        "availability": "Known at the inspection; blanks preserved.",
+        "evidence_url": "https://data.ca.gov/@california-state-water-resources-control-board/california-water-rights-inspections/r/dfdb27ec-9cbf-427d-b661-2c7eb61e40eb",
+        "meaning": "Whether the first point of investigation is the primary point.",
+        "name": "PRIMARY_POI_1"
+      },
+      {
+        "availability": "Recorded at investigation start; blanks preserved.",
+        "evidence_url": "https://data.ca.gov/@california-state-water-resources-control-board/california-water-rights-inspections/r/dfdb27ec-9cbf-427d-b661-2c7eb61e40eb",
+        "meaning": "Section or office leading the investigation.",
+        "name": "INVEST_SECTION_OR_OFFICE"
+      },
+      {
+        "availability": "Recorded at investigation start; blanks preserved.",
+        "evidence_url": "https://data.ca.gov/@california-state-water-resources-control-board/california-water-rights-inspections/r/dfdb27ec-9cbf-427d-b661-2c7eb61e40eb",
+        "meaning": "Initiative or sweep under which the investigation was conducted, such as 2014 Drought.",
+        "name": "INVESTIGATION_SWEEP"
+      },
+      {
+        "availability": "Recorded at investigation start; blanks preserved.",
+        "evidence_url": "https://data.ca.gov/@california-state-water-resources-control-board/california-water-rights-inspections/r/dfdb27ec-9cbf-427d-b661-2c7eb61e40eb",
+        "meaning": "Priority assigned to the investigation, such as high.",
+        "name": "RESOURCE_VALUE_PRIORITY"
+      },
+      {
+        "availability": "Derived at prediction time from ASSOCIATED_WR_TO_INV; blank raw text remains missing.",
+        "evidence_url": "https://data.ca.gov/@california-state-water-resources-control-board/california-water-rights-inspections/r/dfdb27ec-9cbf-427d-b661-2c7eb61e40eb",
+        "meaning": "Count of non-empty water-right application IDs in ASSOCIATED_WR_TO_INV for the investigation.",
+        "name": "ASSOCIATED_WR_COUNT"
+      }
+    ],
+    "outcome_horizon": "By INVESTIGATION_CLOSURE_DATE; require a non-null closure date so the violation count is observed within the frozen data vintage.",
+    "population": "One row per INVESTIGATION_ID: from rows with a valid INSPECTION_DATE, non-empty INVESTIGATION_ID and non-null INVESTIGATION_CLOSURE_DATE, keep the earliest inspection date (ties broken by INSPECTION_ID). Require at least one non-null NUM_OF_VIOLATIONS for the investigation; label from the investigation maximum. Exclude rows with null dates, no investigation link, no closure date or all-null violation counts; record exclusion counts rather than imputing. Apply fixed chronological splits with embargo windows.",
+    "prediction_time": "At the earliest valid INSPECTION_DATE for the investigation. Features are inspection and investigation attributes; INVESTIGATION_CLOSURE_DATE and NUM_OF_VIOLATIONS are used only to establish the observed label and are not shipped.",
+    "question": "Will a California water-rights investigation opened from an inspection record produce at least one violation?",
+    "simple_references": "Descriptive majority-class rate among closed investigations, INVESTIGATION_TYPE base rates, county base rates and section/office base rates. These are references only; no label-derived group-rate columns are shipped.",
+    "split_policy": "Fixed chronological boundaries by earliest INSPECTION_DATE: train <= 2016-12-31; eval 2017-07-01 through 2020-12-31; holdout >= 2021-07-01. Exclude embargo windows 2017-01-01 to 2017-06-30 and 2021-01-01 to 2021-06-30 to let investigation outcomes close before each boundary.",
+    "target": "1 if NUM_OF_VIOLATIONS > 0 for the investigation; 0 if NUM_OF_VIOLATIONS = 0. One row per INVESTIGATION_ID, keeping the earliest INSPECTION_DATE.",
+    "usefulness": "The label is an investigation-level regulatory outcome, not a copied feature. It supports triage of inspections by investigation type, scope, location and office, and separates routine compliance checks from complaints and unauthorized-diversion cases more likely to yield violations. No holdout or score-driven feature selection is used."
+  },
+  "title": "Will a California water-rights inspection lead to at least one violation?",
+  "verdict": "ready"
+}

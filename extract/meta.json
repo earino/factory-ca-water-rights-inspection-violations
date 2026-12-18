@@ -1,0 +1,49 @@
+{
+  "name": "ca-water-rights-inspection-violations",
+  "description": "Will a California water-rights investigation opened from an inspection record produce at least one violation?",
+  "target": "violation",
+  "positive_label": 1,
+  "id_columns": [
+    "INVESTIGATION_ID"
+  ],
+  "columns": [
+    "INVESTIGATION_ID",
+    "INSPECTION_DATE",
+    "violation",
+    "INVESTIGATION_TYPE",
+    "INSPECTION_METHOD",
+    "NUM_POI",
+    "POI_COUNTY_1",
+    "POI_SOURCE_1",
+    "PRIMARY_POI_1",
+    "INVEST_SECTION_OR_OFFICE",
+    "INVESTIGATION_SWEEP",
+    "RESOURCE_VALUE_PRIORITY",
+    "ASSOCIATED_WR_COUNT"
+  ],
+  "rows": {
+    "train": 3221,
+    "eval": 2468,
+    "holdout": 2647
+  },
+  "positive_rate": {
+    "train": 0.40360136603539276,
+    "eval": 0.33914100486223664,
+    "holdout": 0.4231205137891953
+  },
+  "split": {
+    "train": {
+      "start": null,
+      "end": "2017-01-01T00:00:00.000"
+    },
+    "eval": {
+      "start": "2017-07-01T00:00:00.000",
+      "end": "2021-01-01T00:00:00.000"
+    },
+    "holdout": {
+      "start": "2021-07-01T00:00:00.000",
+      "end": null
+    }
+  },
+  "split_description": "Fixed chronological boundaries by earliest INSPECTION_DATE: train <= 2016-12-31; eval 2017-07-01 through 2020-12-31; holdout >= 2021-07-01. Exclude embargo windows 2017-01-01 to 2017-06-30 and 2021-01-01 to 2021-06-30 to let investigation outcomes close before each boundary."
+}

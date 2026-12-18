@@ -1,0 +1,23 @@
+{
+  "publisher-terms.snapshot": {
+    "url": "https://data.ca.gov/@california-state-water-resources-control-board/california-water-rights-inspections",
+    "bytes": 65704,
+    "sha256": "afb71903b6f590c6a07e5c3805eca7b1752294e167aec2b1864d9043db31626a",
+    "retrieved_at_unix": 1797151209.5817544,
+    "transport_attempts": 1
+  },
+  "publisher-documentation.snapshot": {
+    "url": "https://data.ca.gov/@california-state-water-resources-control-board/california-water-rights-inspections/r/dfdb27ec-9cbf-427d-b661-2c7eb61e40eb",
+    "bytes": 28539,
+    "sha256": "855f4ffb57ed0708fb5b3e165b9bd0528432dc93f2409e187a5e8bfc5ee2bbde",
+    "retrieved_at_unix": 1797151210.1226933,
+    "transport_attempts": 1
+  },
+  "water-rights-inspections.csv": {
+    "url": "https://publish.data.ca.gov/dataset/7bc64fdf-19a2-4fc2-bc97-352b5ec9d9a2/resource/33c5f7f4-a6eb-4010-8612-4d3217cc7a6c/download/water-rights-inspections.csv",
+    "bytes": 5690755,
+    "sha256": "a8933ea3387044510dc856cd30096c643008266fa579b802d3435ad5ed437704",
+    "retrieved_at_unix": 1797151212.5944092,
+    "transport_attempts": 1
+  }
+}

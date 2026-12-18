@@ -1,0 +1,155 @@
+{
+  "checks": [
+    {
+      "check": "Required source fields are present",
+      "observed": "45 observed headers; missing []",
+      "expected": "all fields needed by the frozen construction are present",
+      "passed": true
+    },
+    {
+      "check": "Source CSV contains data rows",
+      "observed": "10677 data rows",
+      "expected": "publisher reports 10,677 rows in the frozen CSV; a nonzero source is required",
+      "passed": true
+    },
+    {
+      "check": "Investigation identifier is present",
+      "observed": "10677 nonempty rows of 10677",
+      "expected": "at least one nonempty INVESTIGATION_ID",
+      "passed": true
+    },
+    {
+      "check": "Inspection date parses",
+      "observed": "10665 valid rows of 10677",
+      "expected": "at least one valid INSPECTION_DATE",
+      "passed": true
+    },
+    {
+      "check": "Investigation closure date parses",
+      "observed": "9471 valid rows of 10677",
+      "expected": "at least one valid INVESTIGATION_CLOSURE_DATE",
+      "passed": true
+    },
+    {
+      "check": "Violation count is a nonnegative integer count where present",
+      "observed": "invalid 0; negative 0; fractional 0; bad examples []; min 0; max 47",
+      "expected": "blank counts are allowed and excluded; nonblank counts are nonnegative integers in violation units",
+      "passed": true,
+      "kind": "unit"
+    },
+    {
+      "check": "Documented INVESTIGATION_TYPE examples occur",
+      "observed": "['Compliance', 'Unauthorized Diversion', 'Revocation - Voluntary']",
+      "expected": "at least one of Compliance, Unauthorized Diversion or Revocation - Voluntary appears",
+      "passed": true
+    },
+    {
+      "check": "Documented POI_COUNTY_1 examples occur",
+      "observed": "['Sonoma', 'Napa', 'San Joaquin']",
+      "expected": "at least one of Sonoma, Napa or San Joaquin appears",
+      "passed": true
+    },
+    {
+      "check": "Documented NUM_OF_VIOLATIONS examples occur",
+      "observed": "[0, 1, 2]",
+      "expected": "documented values 0, 1 and 2 appear among nonblank counts",
+      "passed": true
+    },
+    {
+      "check": "Population exclusions are recorded rather than imputed",
+      "observed": "missing ID 0; invalid inspection date 12; missing closure date 1206; candidate rows 9461",
+      "expected": "rows missing ID, inspection date or closure date are excluded from the construction, not filled",
+      "passed": true
+    },
+    {
+      "check": "Binary target contains only explicit zero and positive labels",
+      "observed": "values [0, 1]; positives 3815; negatives 5375; unknown investigations excluded 0",
+      "expected": "target values are only 0 and 1; all-null violation counts are excluded rather than labeled negative",
+      "passed": true
+    },
+    {
+      "check": "Every declared feature has at least one non-missing value",
+      "observed": "{'INVESTIGATION_TYPE': 9190, 'INSPECTION_METHOD': 7910, 'NUM_POI': 8888, 'POI_COUNTY_1': 8879, 'POI_SOURCE_1': 6098, 'PRIMARY_POI_1': 7861, 'INVEST_SECTION_OR_OFFICE': 9190, 'INVESTIGATION_SWEEP': 2370, 'RESOURCE_VALUE_PRIORITY': 959, 'ASSOCIATED_WR_COUNT': 9171}",
+      "expected": "all declared feature columns have at least one non-missing value in the constructed table",
+      "passed": true
+    },
+    {
+      "check": "Derived ASSOCIATED_WR_COUNT tracks raw associated water-right field presence",
+      "observed": "raw nonempty 9171; derived nonnull 9171",
+      "expected": "the derived count is present exactly when the raw ASSOCIATED_WR_TO_INV text is nonblank; blank raw text remains missing",
+      "passed": true
+    },
+    {
+      "check": "Declared features exclude the target and post-outcome closure fields",
+      "observed": "[]",
+      "expected": "no target, violation-count or investigation-closure field appears in features",
+      "passed": true
+    },
+    {
+      "check": "Investigation identifiers are unique in the constructed table",
+      "observed": "0 duplicate rows",
+      "expected": "zero duplicate INVESTIGATION_ID values",
+      "passed": true
+    },
+    {
+      "check": "Output rows are deterministically sorted by inspection time then investigation ID",
+      "observed": "stable sort comparison",
+      "expected": "the written row order matches a stable sort on INSPECTION_DATE then INVESTIGATION_ID",
+      "passed": true
+    },
+    {
+      "check": "Output columns exactly match the declared ID, time, target and feature names",
+      "observed": "['INVESTIGATION_ID', 'INSPECTION_DATE', 'violation', 'INVESTIGATION_TYPE', 'INSPECTION_METHOD', 'NUM_POI', 'POI_COUNTY_1', 'POI_SOURCE_1', 'PRIMARY_POI_1', 'INVEST_SECTION_OR_OFFICE', 'INVESTIGATION_SWEEP', 'RESOURCE_VALUE_PRIORITY', 'ASSOCIATED_WR_COUNT']",
+      "expected": "['INVESTIGATION_ID', 'INSPECTION_DATE', 'violation', 'INVESTIGATION_TYPE', 'INSPECTION_METHOD', 'NUM_POI', 'POI_COUNTY_1', 'POI_SOURCE_1', 'PRIMARY_POI_1', 'INVEST_SECTION_OR_OFFICE', 'INVESTIGATION_SWEEP', 'RESOURCE_VALUE_PRIORITY', 'ASSOCIATED_WR_COUNT']",
+      "passed": true
+    },
+    {
+      "check": "Fixed chronological splits cover all non-embargo rows",
+      "observed": "{'train': 3221, 'eval': 2468, 'holdout': 2647}; embargo rows 854; unassigned rows 0",
+      "expected": "train before 2017-01-01, eval from 2017-07-01 to before 2021-01-01, holdout from 2021-07-01; embargo rows excluded; no unassigned rows",
+      "passed": true
+    },
+    {
+      "check": "train split contains both target classes",
+      "observed": "positives 1300; negatives 1921",
+      "expected": "at least one positive and one negative row in the split",
+      "passed": true
+    },
+    {
+      "check": "eval split contains both target classes",
+      "observed": "positives 837; negatives 1631",
+      "expected": "at least one positive and one negative row in the split",
+      "passed": true
+    },
+    {
+      "check": "holdout split contains both target classes",
+      "observed": "positives 1120; negatives 1527",
+      "expected": "at least one positive and one negative row in the split",
+      "passed": true
+    },
+    {
+      "check": "Split boundary rules are enforced",
+      "observed": "train ok True; eval ok True; holdout ok True",
+      "expected": "half-open train, eval and holdout windows exactly match the frozen split policy",
+      "passed": true
+    },
+    {
+      "check": "Embargo windows are excluded from all written splits",
+      "observed": "embargo rows 854; overlap with written IDs 0",
+      "expected": "rows from 2017-01-01 to before 2017-07-01 and 2021-01-01 to before 2021-07-01 are not written",
+      "passed": true
+    },
+    {
+      "check": "Label boundary uses explicit zero and positive investigation counts",
+      "observed": "zero rows 5375; positive rows 3815; zero max values [0]; positive max min 1",
+      "expected": "zero labels have investigation maximum exactly zero; positive labels have investigation maximum greater than zero; blanks excluded",
+      "passed": true
+    },
+    {
+      "check": "No label-derived rate or aggregate feature is shipped",
+      "observed": "['INVESTIGATION_TYPE', 'INSPECTION_METHOD', 'NUM_POI', 'POI_COUNTY_1', 'POI_SOURCE_1', 'PRIMARY_POI_1', 'INVEST_SECTION_OR_OFFICE', 'INVESTIGATION_SWEEP', 'RESOURCE_VALUE_PRIORITY', 'ASSOCIATED_WR_COUNT']",
+      "expected": "features are source attributes only; no target-group rate columns",
+      "passed": true
+    }
+  ]
+}

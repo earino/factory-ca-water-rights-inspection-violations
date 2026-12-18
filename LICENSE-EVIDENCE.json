@@ -1,0 +1,11 @@
+{
+  "ok": true,
+  "terms_url": "https://data.ca.gov/@california-state-water-resources-control-board/california-water-rights-inspections",
+  "terms_sha256": "afb71903b6f590c6a07e5c3805eca7b1752294e167aec2b1864d9043db31626a",
+  "documentation_url": "https://data.ca.gov/@california-state-water-resources-control-board/california-water-rights-inspections/r/dfdb27ec-9cbf-427d-b661-2c7eb61e40eb",
+  "documentation_sha256": "855f4ffb57ed0708fb5b3e165b9bd0528432dc93f2409e187a5e8bfc5ee2bbde",
+  "quoted_excerpt": "No restrictions on public use",
+  "excerpt_found": true,
+  "excerpt_match": "contiguous",
+  "scope": "Captured publisher bytes and quote presence; semantic applicability reviewed separately"
+}

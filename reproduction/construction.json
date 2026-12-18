@@ -1,0 +1,286 @@
+{
+  "quality": {
+    "name": "ca-water-rights-inspection-violations",
+    "target": "violation",
+    "positive_label": 1,
+    "features_documented_at": "prediction_time",
+    "time_column": "INSPECTION_DATE",
+    "event_key_column": "INSPECTION_DATE",
+    "id_columns": [
+      "INVESTIGATION_ID"
+    ],
+    "features": [
+      "INVESTIGATION_TYPE",
+      "INSPECTION_METHOD",
+      "NUM_POI",
+      "POI_COUNTY_1",
+      "POI_SOURCE_1",
+      "PRIMARY_POI_1",
+      "INVEST_SECTION_OR_OFFICE",
+      "INVESTIGATION_SWEEP",
+      "RESOURCE_VALUE_PRIORITY",
+      "ASSOCIATED_WR_COUNT"
+    ],
+    "carry_columns": [],
+    "label_source_columns": [
+      "NUM_OF_VIOLATIONS"
+    ],
+    "post_hoc_columns": [
+      "NUM_OF_VIOLATIONS",
+      "INVESTIGATION_CLOSURE_DATE",
+      "ENF_CASE_NUMBER",
+      "ENFOCEMENT_ACTION_TYPE",
+      "ENF_CASE_CLOSURE_DATE"
+    ],
+    "high_cardinality_columns": [
+      "INVESTIGATION_ID",
+      "INSPECTION_DATE"
+    ],
+    "measurements": [
+      {
+        "column": "NUM_OF_VIOLATIONS",
+        "frame": "Investigation-level count recorded by closure; the label boundary is greater than zero.",
+        "unit": "violations"
+      },
+      {
+        "column": "ASSOCIATED_WR_COUNT",
+        "frame": "Count of non-empty water-right application IDs in ASSOCIATED_WR_TO_INV on the selected earliest inspection row; blank raw text remains missing.",
+        "unit": "application IDs"
+      }
+    ],
+    "split_windows": {
+      "train": {
+        "start": null,
+        "end": "2017-01-01T00:00:00.000"
+      },
+      "eval": {
+        "start": "2017-07-01T00:00:00.000",
+        "end": "2021-01-01T00:00:00.000"
+      },
+      "holdout": {
+        "start": "2021-07-01T00:00:00.000",
+        "end": null
+      }
+    },
+    "splits": {
+      "train": "public/train.csv",
+      "eval": "public/eval.csv",
+      "holdout": "private/holdout.csv"
+    },
+    "expected_duplicate_ids": 0,
+    "vintage": {
+      "kind": "current_snapshot",
+      "evidence": "The publisher dataset page states that the dataset has not been updated since July 2025 and no longer matches current State Water Board records. The resource is a single CSV download and no historical vintages are published, so this is a frozen current snapshot."
+    },
+    "selection": {
+      "kind": "prediction_time",
+      "evidence": "Rows are indexed at the earliest valid INSPECTION_DATE for the investigation. Shipped fields are inspection and investigation attributes; INVESTIGATION_CLOSURE_DATE and NUM_OF_VIOLATIONS establish the observed label and are excluded from features. The publisher data dictionary defines these inspection and investigation fields."
+    },
+    "contract": {
+      "limitations": [
+        "The publisher has discontinued the file and states that it has not been updated since July 2025; this is a frozen current snapshot, not a live feed.",
+        "No historical vintages or publication ledger are available. At-event feature availability and training-label timing are unverified.",
+        "Rows are conditioned on a non-null INVESTIGATION_CLOSURE_DATE and at least one observed NUM_OF_VIOLATIONS; unclosed or all-null investigations are excluded.",
+        "NUM_OF_VIOLATIONS is investigation-level. The label uses the maximum across inspections for the investigation, so later inspections can contribute to the label even though features come from the earliest inspection.",
+        "Blank feature values are preserved as blanks, not imputed to zero. ASSOCIATED_WR_COUNT is blank when the raw ASSOCIATED_WR_TO_INV text is blank.",
+        "No persistence score column is available in this source; references.persistence_column is null."
+      ]
+    },
+    "timing": {
+      "features": {
+        "source_kind": "administrative_record",
+        "period": null,
+        "published_days_after_period_end": null
+      },
+      "observations": [],
+      "prediction_instant": {
+        "kind": "event",
+        "citation": "Earliest valid INSPECTION_DATE per investigation; the publisher data dictionary defines INSPECTION_DATE and INVESTIGATION_CLOSURE_DATE.",
+        "period": null,
+        "days_after_period_end": null
+      },
+      "row_selection": {
+        "fields": [
+          "INVESTIGATION_ID",
+          "INSPECTION_DATE",
+          "INVESTIGATION_CLOSURE_DATE",
+          "NUM_OF_VIOLATIONS"
+        ],
+        "rule": "For each investigation, use source rows with a valid INSPECTION_DATE and non-null INVESTIGATION_CLOSURE_DATE; select the earliest inspection date with INSPECTION_ID as tie-break; require at least one non-null NUM_OF_VIOLATIONS and label from the investigation maximum. Fixed half-open splits exclude the embargo windows."
+      }
+    },
+    "task": {
+      "decision_user": "California State Water Resources Control Board, Division of Water Rights enforcement staff",
+      "features": [
+        {
+          "name": "INVESTIGATION_TYPE",
+          "meaning": "Type of investigation associated with the inspection, such as Complaint, Compliance, Unauthorized Diversion, Revocation or Curtailment.",
+          "availability": "Recorded at investigation start and carried on the inspection record; blank values remain blank. Historical at-event completeness is assumed, not ledger-verified.",
+          "evidence_url": "https://data.ca.gov/@california-state-water-resources-control-board/california-water-rights-inspections/r/dfdb27ec-9cbf-427d-b661-2c7eb61e40eb"
+        },
+        {
+          "name": "INSPECTION_METHOD",
+          "meaning": "Field or office inspection method.",
+          "availability": "Recorded at the inspection; blank values remain blank and are not imputed.",
+          "evidence_url": "https://data.ca.gov/@california-state-water-resources-control-board/california-water-rights-inspections/r/dfdb27ec-9cbf-427d-b661-2c7eb61e40eb"
+        },
+        {
+          "name": "NUM_POI",
+          "meaning": "Number of points of investigation associated with the investigation.",
+          "availability": "Known at the inspection; blank values remain blank and are not imputed to zero.",
+          "evidence_url": "https://data.ca.gov/@california-state-water-resources-control-board/california-water-rights-inspections/r/dfdb27ec-9cbf-427d-b661-2c7eb61e40eb"
+        },
+        {
+          "name": "POI_COUNTY_1",
+          "meaning": "County of the first point of investigation.",
+          "availability": "Known at the inspection; blank values remain blank.",
+          "evidence_url": "https://data.ca.gov/@california-state-water-resources-control-board/california-water-rights-inspections/r/dfdb27ec-9cbf-427d-b661-2c7eb61e40eb"
+        },
+        {
+          "name": "POI_SOURCE_1",
+          "meaning": "Waterbody or source of the first point of investigation.",
+          "availability": "Known at the inspection; blank values remain blank.",
+          "evidence_url": "https://data.ca.gov/@california-state-water-resources-control-board/california-water-rights-inspections/r/dfdb27ec-9cbf-427d-b661-2c7eb61e40eb"
+        },
+        {
+          "name": "PRIMARY_POI_1",
+          "meaning": "Whether the first point of investigation is the primary point.",
+          "availability": "Known at the inspection; blank values remain blank.",
+          "evidence_url": "https://data.ca.gov/@california-state-water-resources-control-board/california-water-rights-inspections/r/dfdb27ec-9cbf-427d-b661-2c7eb61e40eb"
+        },
+        {
+          "name": "INVEST_SECTION_OR_OFFICE",
+          "meaning": "Section or office leading the investigation.",
+          "availability": "Recorded at investigation start; blank values remain blank.",
+          "evidence_url": "https://data.ca.gov/@california-state-water-resources-control-board/california-water-rights-inspections/r/dfdb27ec-9cbf-427d-b661-2c7eb61e40eb"
+        },
+        {
+          "name": "INVESTIGATION_SWEEP",
+          "meaning": "Initiative or sweep under which the investigation was conducted, such as 2014 Drought.",
+          "availability": "Recorded at investigation start; blank values remain blank.",
+          "evidence_url": "https://data.ca.gov/@california-state-water-resources-control-board/california-water-rights-inspections/r/dfdb27ec-9cbf-427d-b661-2c7eb61e40eb"
+        },
+        {
+          "name": "RESOURCE_VALUE_PRIORITY",
+          "meaning": "Priority assigned to the investigation, such as high.",
+          "availability": "Recorded at investigation start; blank values remain blank.",
+          "evidence_url": "https://data.ca.gov/@california-state-water-resources-control-board/california-water-rights-inspections/r/dfdb27ec-9cbf-427d-b661-2c7eb61e40eb"
+        },
+        {
+          "name": "ASSOCIATED_WR_COUNT",
+          "meaning": "Count of non-empty water-right application IDs in ASSOCIATED_WR_TO_INV for the investigation.",
+          "availability": "Derived at prediction time from the selected earliest inspection row by splitting ASSOCIATED_WR_TO_INV on commas and counting non-empty IDs; blank raw text remains missing, not zero.",
+          "evidence_url": "https://data.ca.gov/@california-state-water-resources-control-board/california-water-rights-inspections/r/dfdb27ec-9cbf-427d-b661-2c7eb61e40eb"
+        }
+      ],
+      "outcome_horizon": "By INVESTIGATION_CLOSURE_DATE; a non-null closure date is required so the violation count is observed within the frozen data vintage.",
+      "population": "One row per INVESTIGATION_ID: from rows with a valid INSPECTION_DATE, non-empty INVESTIGATION_ID and non-null INVESTIGATION_CLOSURE_DATE, keep the earliest inspection date (ties broken by INSPECTION_ID). Require at least one non-null NUM_OF_VIOLATIONS for the investigation; label from the investigation maximum. Exclude rows with null dates, no investigation link, no closure date or all-null violation counts; record exclusion counts rather than imputing. Apply fixed chronological splits with embargo windows.",
+      "prediction_time": "At the earliest valid INSPECTION_DATE for the investigation. Features are inspection and investigation attributes; INVESTIGATION_CLOSURE_DATE and NUM_OF_VIOLATIONS are used only to establish the observed label and are not shipped.",
+      "question": "Will a California water-rights investigation opened from an inspection record produce at least one violation?",
+      "simple_references": "Descriptive majority-class rate among closed investigations, INVESTIGATION_TYPE base rates, county base rates and section/office base rates. These are references only; no label-derived group-rate columns are shipped.",
+      "split_policy": "Fixed chronological boundaries by earliest INSPECTION_DATE: train <= 2016-12-31; eval 2017-07-01 through 2020-12-31; holdout >= 2021-07-01. Exclude embargo windows 2017-01-01 to 2017-06-30 and 2021-01-01 to 2021-06-30 to let investigation outcomes close before each boundary.",
+      "target": "1 if the investigation maximum NUM_OF_VIOLATIONS is greater than 0; 0 if the investigation maximum is exactly 0. One row per INVESTIGATION_ID, keeping the earliest INSPECTION_DATE.",
+      "usefulness": "The label is an investigation-level regulatory outcome, not a copied feature. It supports triage of inspections by investigation type, scope, location and office, and separates routine compliance checks from complaints and unauthorized-diversion cases more likely to yield violations. No holdout or score-driven feature selection is used.",
+      "title": "Will a California water-rights inspection lead to at least one violation?"
+    },
+    "evaluation_contract": {
+      "access": "isolated_rows",
+      "cross_row_audit": {
+        "auxiliary_files_review": "Only public/train.csv, public/eval.csv and private/holdout.csv are written; no fixture labels, answer scaffolds or auxiliary evaluation files.",
+        "probes": [],
+        "rationale": "One row per investigation prevents within-investigation leakage; chronological splits with fixed embargoes keep later outcomes out of earlier splits."
+      },
+      "feature_evidence": {
+        "INVESTIGATION_ID": {
+          "availability": "Stable investigation identifier present on inspection rows and used to dedupe.",
+          "source": "Publisher CSV header and rows at https://publish.data.ca.gov/dataset/7bc64fdf-19a2-4fc2-bc97-352b5ec9d9a2/resource/33c5f7f4-a6eb-4010-8612-4d3217cc7a6c/download/water-rights-inspections.csv",
+          "status": "verified"
+        },
+        "INSPECTION_DATE": {
+          "availability": "Inspection date present on rows and used as the prediction time.",
+          "source": "Publisher CSV header and rows at https://publish.data.ca.gov/dataset/7bc64fdf-19a2-4fc2-bc97-352b5ec9d9a2/resource/33c5f7f4-a6eb-4010-8612-4d3217cc7a6c/download/water-rights-inspections.csv",
+          "status": "verified"
+        },
+        "INVESTIGATION_TYPE": {
+          "availability": "Recorded at investigation start and carried on the inspection record; current snapshot field, historical at-event completeness assumed.",
+          "source": "Publisher data dictionary defines type of investigation associated with the inspection at https://data.ca.gov/@california-state-water-resources-control-board/california-water-rights-inspections/r/dfdb27ec-9cbf-427d-b661-2c7eb61e40eb",
+          "status": "verified"
+        },
+        "INSPECTION_METHOD": {
+          "availability": "Recorded at the inspection; blank values preserved.",
+          "source": "Publisher data dictionary field INSPECTION_METHOD at https://data.ca.gov/@california-state-water-resources-control-board/california-water-rights-inspections/r/dfdb27ec-9cbf-427d-b661-2c7eb61e40eb",
+          "status": "verified"
+        },
+        "NUM_POI": {
+          "availability": "Known at the inspection; blanks preserved and not imputed to zero.",
+          "source": "Publisher data dictionary field NUM_POI at https://data.ca.gov/@california-state-water-resources-control-board/california-water-rights-inspections/r/dfdb27ec-9cbf-427d-b661-2c7eb61e40eb",
+          "status": "verified"
+        },
+        "POI_COUNTY_1": {
+          "availability": "Known at the inspection; blanks preserved.",
+          "source": "Publisher data dictionary field POI_COUNTY_1; observed examples include Sonoma, Napa and San Joaquin at https://data.ca.gov/@california-state-water-resources-control-board/california-water-rights-inspections/r/dfdb27ec-9cbf-427d-b661-2c7eb61e40eb",
+          "status": "verified"
+        },
+        "POI_SOURCE_1": {
+          "availability": "Known at the inspection; blanks preserved.",
+          "source": "Publisher data dictionary field POI_SOURCE_1 at https://data.ca.gov/@california-state-water-resources-control-board/california-water-rights-inspections/r/dfdb27ec-9cbf-427d-b661-2c7eb61e40eb",
+          "status": "verified"
+        },
+        "PRIMARY_POI_1": {
+          "availability": "Known at the inspection; blanks preserved.",
+          "source": "Publisher data dictionary field PRIMARY_POI_1 at https://data.ca.gov/@california-state-water-resources-control-board/california-water-rights-inspections/r/dfdb27ec-9cbf-427d-b661-2c7eb61e40eb",
+          "status": "verified"
+        },
+        "INVEST_SECTION_OR_OFFICE": {
+          "availability": "Recorded at investigation start; blanks preserved.",
+          "source": "Publisher data dictionary field INVEST_SECTION_OR_OFFICE at https://data.ca.gov/@california-state-water-resources-control-board/california-water-rights-inspections/r/dfdb27ec-9cbf-427d-b661-2c7eb61e40eb",
+          "status": "verified"
+        },
+        "INVESTIGATION_SWEEP": {
+          "availability": "Recorded at investigation start; blanks preserved.",
+          "source": "Publisher data dictionary field INVESTIGATION_SWEEP; documented example includes 2014 Drought at https://data.ca.gov/@california-state-water-resources-control-board/california-water-rights-inspections/r/dfdb27ec-9cbf-427d-b661-2c7eb61e40eb",
+          "status": "verified"
+        },
+        "RESOURCE_VALUE_PRIORITY": {
+          "availability": "Recorded at investigation start; blanks preserved.",
+          "source": "Publisher data dictionary field RESOURCE_VALUE_PRIORITY; documented example includes high priority at https://data.ca.gov/@california-state-water-resources-control-board/california-water-rights-inspections/r/dfdb27ec-9cbf-427d-b661-2c7eb61e40eb",
+          "status": "verified"
+        },
+        "ASSOCIATED_WR_COUNT": {
+          "availability": "Derived at prediction time from ASSOCIATED_WR_TO_INV; blank raw text remains missing.",
+          "source": "Derived from publisher field ASSOCIATED_WR_TO_INV, which describes associated water-right application IDs, at https://data.ca.gov/@california-state-water-resources-control-board/california-water-rights-inspections/r/dfdb27ec-9cbf-427d-b661-2c7eb61e40eb",
+          "status": "assumed"
+        }
+      },
+      "limitations": [
+        "The publisher has discontinued the file and states that it has not been updated since July 2025; this is a frozen current snapshot, not a live feed.",
+        "No historical vintages or publication ledger are available. At-event feature availability and training-label timing are unverified; the construction is retrospective research, not a forecasting claim.",
+        "Rows are conditioned on a non-null INVESTIGATION_CLOSURE_DATE and at least one observed NUM_OF_VIOLATIONS; unclosed or all-null investigations are excluded. This selection uses outcome observation availability but not the outcome value.",
+        "NUM_OF_VIOLATIONS is investigation-level. The label uses the maximum across inspections for the investigation, so later inspections can contribute to the label even though features come from the earliest inspection.",
+        "INVESTIGATION_CLOSURE_DATE and NUM_OF_VIOLATIONS are post-outcome and are not shipped as features.",
+        "Blank categorical and numeric feature values are preserved as blanks, not imputed to zero. ASSOCIATED_WR_COUNT is blank when ASSOCIATED_WR_TO_INV is blank.",
+        "Earliest-inspection ties are broken by INSPECTION_ID for deterministic row selection.",
+        "No water-right type or status join is used; the construction stays within the inspection CSV.",
+        "Early years are sparse, so split counts and positive counts may be small.",
+        "No persistence score column is available in this source; references.persistence_column is null."
+      ],
+      "selection": {
+        "kind": "prediction_time",
+        "evidence": "Rows are indexed at the earliest valid INSPECTION_DATE for the investigation. Shipped fields are inspection and investigation attributes; INVESTIGATION_CLOSURE_DATE and NUM_OF_VIOLATIONS establish the observed label and are excluded from features. The publisher data dictionary defines these inspection and investigation fields."
+      },
+      "training_label_timing": "unverified",
+      "use": "retrospective_research",
+      "vintage": {
+        "kind": "current_snapshot",
+        "evidence": "The publisher dataset page states that the dataset has not been updated since July 2025 and no longer matches current State Water Board records. The resource is a single CSV download and no historical vintages are published, so this is a frozen current snapshot."
+      }
+    }
+  },
+  "references": {
+    "persistence_column": null,
+    "persistence_direction": 1,
+    "entity_columns": []
+  },
+  "construction_notes": "The supplied source is a single CSV from the publisher resource URL; the selected archive member is the CSV itself. I read the exact observed header and required the fields used by the frozen task. Population: valid INSPECTION_DATE, nonempty INVESTIGATION_ID and non-null INVESTIGATION_CLOSURE_DATE; earliest inspection per investigation with INSPECTION_ID as deterministic tie-break; at least one non-null NUM_OF_VIOLATIONS; label is the investigation maximum greater than zero. This follows the supplied source construction recipe's MAX rule; it means later inspections can contribute to the label, which is an outcome aggregation, not a feature. All-null violation counts are excluded and never converted to 0; known zero counts remain explicit negatives. ASSOCIATED_WR_COUNT is derived by splitting ASSOCIATED_WR_TO_INV on commas and counting non-empty IDs; blank raw text remains blank, not zero. Blanks in categorical and numeric fields are preserved. Splits are fixed half-open windows with the two embargoes; the holdout is never used for feature or threshold choices. Checks cover required headers, documented example values, count units and nonnegativity, feature coverage, target class presence, split boundaries, embargo exclusion, unique IDs, deterministic sort and exact output columns. Missing semantic evidence: the publisher provides no historical vintage or publication ledger, the exact July 2025 freeze date is not stated, and at-event feature availability is assumed rather than verified. timing.observations is empty because no actual reporting period_end or published dates are available. No persistence score exists, so references.persistence_column is null. I did not use external documentation beyond the supplied evidence and observed header. The existing access recipe's curl-or-requests download wording was replaced in source_access_recipe with source_io.fetch and the actual parsing steps; no URL, terms or task rule was changed.",
+  "source_access_recipe": "Download the single CSV from the publisher resource URL with source_io.fetch(url, cache, name); read it with pandas.read_csv using dtype=str and keep_default_na=False. Parse INSPECTION_DATE and INVESTIGATION_CLOSURE_DATE with pandas.to_datetime(errors='coerce'). Keep rows with a valid inspection date, non-empty INVESTIGATION_ID and non-null closure date; select the earliest inspection per investigation with INSPECTION_ID as tie-break; require at least one non-null NUM_OF_VIOLATIONS and label the investigation maximum greater than zero. Preserve blanks; derive ASSOCIATED_WR_COUNT by splitting ASSOCIATED_WR_TO_INV on commas and counting non-empty IDs, leaving blank raw text missing. Apply the fixed chronological splits and embargoes."
+}
