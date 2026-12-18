@@ -15,6 +15,14 @@ configs:
     path: extract/private/holdout.csv
 ---
 
+<!-- dataset-factory:links -->
+**Dataset Factory · v-97e87fd81ab777d5**
+
+[Dataset website](https://earino.github.io/factory-ca-water-rights-inspection-violations/versions/v-97e87fd81ab777d5/) · [GitHub release](https://github.com/earino/factory-ca-water-rights-inspection-violations/releases/tag/v-97e87fd81ab777d5) · [Hugging Face](https://huggingface.co/datasets/earino/factory-ca-water-rights-inspection-violations/tree/v-97e87fd81ab777d5) · [Catalogue](https://earino.github.io/dataset-factory-site/)
+
+Artifact: 0beb24f7a1e91d74a100a6c27113c9d43047f9a72f152dbfacf9b6d28d3e9194
+<!-- /dataset-factory:links -->
+
 # Will a California water-rights inspection lead to at least one violation?
 
 Will a California water-rights investigation opened from an inspection record produce at least one violation?

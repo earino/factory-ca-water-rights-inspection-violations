@@ -1,0 +1,315 @@
+{
+  "artifact_version": "0beb24f7a1e91d74a100a6c27113c9d43047f9a72f152dbfacf9b6d28d3e9194",
+  "assets": {
+    "LICENSE-EVIDENCE.json": {
+      "bytes": 701,
+      "download": "https://github.com/earino/factory-ca-water-rights-inspection-violations/releases/download/v-97e87fd81ab777d5/LICENSE-EVIDENCE.json",
+      "hf_path": "LICENSE-EVIDENCE.json",
+      "sha256": "34ee94b36596c0eb7a55fcc31989e1d145ffec69e60af3080db0b465ed03e521"
+    },
+    "LICENSE.md": {
+      "bytes": 916,
+      "download": "https://github.com/earino/factory-ca-water-rights-inspection-violations/releases/download/v-97e87fd81ab777d5/LICENSE.md",
+      "hf_path": "LICENSE.md",
+      "sha256": "0cf04ee4b3d1d6fc482a9ce3eb422c4126c5baf0e92926afae39f08d4c42e99f"
+    },
+    "README.md": {
+      "bytes": 4637,
+      "download": "https://github.com/earino/factory-ca-water-rights-inspection-violations/releases/download/v-97e87fd81ab777d5/README.md",
+      "hf_path": "README.md",
+      "sha256": "e1c1d24aaad38883d6e79f5685c01f2b4454cbd3e5cbe6b9b56113060a57d9de"
+    },
+    "SOURCES.json": {
+      "bytes": 1099,
+      "download": "https://github.com/earino/factory-ca-water-rights-inspection-violations/releases/download/v-97e87fd81ab777d5/SOURCES.json",
+      "hf_path": "SOURCES.json",
+      "sha256": "46aa44002ee1620c4b3768aca166460fb3185f1154d5e813c0445a5771637c40"
+    },
+    "evaluation.json": {
+      "bytes": 2724,
+      "download": "https://github.com/earino/factory-ca-water-rights-inspection-violations/releases/download/v-97e87fd81ab777d5/evaluation.json",
+      "hf_path": "evaluation.json",
+      "sha256": "d0322bbeca01f2d4467034ef9e9682151a0597df9eabd32f0542cdd8d771bf63"
+    },
+    "extract__meta.json": {
+      "bytes": 1393,
+      "download": "https://github.com/earino/factory-ca-water-rights-inspection-violations/releases/download/v-97e87fd81ab777d5/extract__meta.json",
+      "hf_path": "extract/meta.json",
+      "sha256": "d4851db36736194015337bd17238aa77987bf8f00f2e5d6d2acf3f3fa82e937f"
+    },
+    "extract__private__holdout.csv": {
+      "bytes": 321709,
+      "download": "https://github.com/earino/factory-ca-water-rights-inspection-violations/releases/download/v-97e87fd81ab777d5/extract__private__holdout.csv",
+      "hf_path": "extract/private/holdout.csv",
+      "sha256": "c999da683d00e515eddacd32b2f23458147460d122a09ca67da7497ee6c02d79"
+    },
+    "extract__public__eval.csv": {
+      "bytes": 274711,
+      "download": "https://github.com/earino/factory-ca-water-rights-inspection-violations/releases/download/v-97e87fd81ab777d5/extract__public__eval.csv",
+      "hf_path": "extract/public/eval.csv",
+      "sha256": "bbcaeec605b01412836fd7a93bd8f162ad302bff80cc419f64a5fb7a1d1c7247"
+    },
+    "extract__public__train.csv": {
+      "bytes": 380660,
+      "download": "https://github.com/earino/factory-ca-water-rights-inspection-violations/releases/download/v-97e87fd81ab777d5/extract__public__train.csv",
+      "hf_path": "extract/public/train.csv",
+      "sha256": "3c39f5d78bb2d58c7d4de6fa521f145d089bae2a0fa1e0f82a8a91eaa86ebac8"
+    },
+    "extract__quality.json": {
+      "bytes": 23112,
+      "download": "https://github.com/earino/factory-ca-water-rights-inspection-violations/releases/download/v-97e87fd81ab777d5/extract__quality.json",
+      "hf_path": "extract/quality.json",
+      "sha256": "3215461be329bf842678dc81d4db29c3705d63a201dfb64e0774d43728caf8e5"
+    },
+    "get_dataset.py": {
+      "bytes": 3680,
+      "download": "https://github.com/earino/factory-ca-water-rights-inspection-violations/releases/download/v-97e87fd81ab777d5/get_dataset.py",
+      "hf_path": "get_dataset.py",
+      "sha256": "fad89222d50f9d9709225c34909be74c591df409c08b8b5951eba9d3cadfdd48"
+    },
+    "qualification.json": {
+      "bytes": 19274,
+      "download": "https://github.com/earino/factory-ca-water-rights-inspection-violations/releases/download/v-97e87fd81ab777d5/qualification.json",
+      "hf_path": "qualification.json",
+      "sha256": "3348f955cddeabc4002a750b64ff5e3f19ee06ff8c0b7ae68dc4f961255b1e44"
+    },
+    "reproduction__LICENSE-CC0-1.0.txt": {
+      "bytes": 7048,
+      "download": "https://github.com/earino/factory-ca-water-rights-inspection-violations/releases/download/v-97e87fd81ab777d5/reproduction__LICENSE-CC0-1.0.txt",
+      "hf_path": "reproduction/LICENSE-CC0-1.0.txt",
+      "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499"
+    },
+    "reproduction__LICENSE-MIT.txt": {
+      "bytes": 1124,
+      "download": "https://github.com/earino/factory-ca-water-rights-inspection-violations/releases/download/v-97e87fd81ab777d5/reproduction__LICENSE-MIT.txt",
+      "hf_path": "reproduction/LICENSE-MIT.txt",
+      "sha256": "56b932ff064e5da113ae10175c8546325f64f26e1ece71683ffcbf8b2304fe1c"
+    },
+    "reproduction__artifact_scrub.py": {
+      "bytes": 11369,
+      "download": "https://github.com/earino/factory-ca-water-rights-inspection-violations/releases/download/v-97e87fd81ab777d5/reproduction__artifact_scrub.py",
+      "hf_path": "reproduction/artifact_scrub.py",
+      "sha256": "8c663253e691a7b8751f9c853b40a3752a833360caafb1ea8e8f534e64af4b68"
+    },
+    "reproduction__build.py": {
+      "bytes": 13037,
+      "download": "https://github.com/earino/factory-ca-water-rights-inspection-violations/releases/download/v-97e87fd81ab777d5/reproduction__build.py",
+      "hf_path": "reproduction/build.py",
+      "sha256": "45cd2211f06de03b884c1f18ffdcd1aecedd13bac0aecd2e76c155a2c70ec405"
+    },
+    "reproduction__construction.json": {
+      "bytes": 22117,
+      "download": "https://github.com/earino/factory-ca-water-rights-inspection-violations/releases/download/v-97e87fd81ab777d5/reproduction__construction.json",
+      "hf_path": "reproduction/construction.json",
+      "sha256": "c1212b8db0bbae6a2fa2a0e60a02656ec0f48dcf9242fbc44c75ef172b5457a9"
+    },
+    "reproduction__dataset_package.py": {
+      "bytes": 7927,
+      "download": "https://github.com/earino/factory-ca-water-rights-inspection-violations/releases/download/v-97e87fd81ab777d5/reproduction__dataset_package.py",
+      "hf_path": "reproduction/dataset_package.py",
+      "sha256": "c2364defe58dcc99322be59a1bb04894ce00e823ce37afeb37bc31012f744327"
+    },
+    "reproduction__dataset_run.py": {
+      "bytes": 12381,
+      "download": "https://github.com/earino/factory-ca-water-rights-inspection-violations/releases/download/v-97e87fd81ab777d5/reproduction__dataset_run.py",
+      "hf_path": "reproduction/dataset_run.py",
+      "sha256": "8085fae14d6e93b852e692e18c1ef72113a3601f48f78901b6d1ae6db278de57"
+    },
+    "reproduction__get_dataset.py": {
+      "bytes": 3680,
+      "download": "https://github.com/earino/factory-ca-water-rights-inspection-violations/releases/download/v-97e87fd81ab777d5/reproduction__get_dataset.py",
+      "hf_path": "reproduction/get_dataset.py",
+      "sha256": "fad89222d50f9d9709225c34909be74c591df409c08b8b5951eba9d3cadfdd48"
+    },
+    "reproduction__leakage_battery.py": {
+      "bytes": 17379,
+      "download": "https://github.com/earino/factory-ca-water-rights-inspection-violations/releases/download/v-97e87fd81ab777d5/reproduction__leakage_battery.py",
+      "hf_path": "reproduction/leakage_battery.py",
+      "sha256": "adbf7ee0aca0012b78cc1f1e4aeb968a23717cae30f66a02e080215e75f830e3"
+    },
+    "reproduction__provenance.json": {
+      "bytes": 573,
+      "download": "https://github.com/earino/factory-ca-water-rights-inspection-violations/releases/download/v-97e87fd81ab777d5/reproduction__provenance.json",
+      "hf_path": "reproduction/provenance.json",
+      "sha256": "9e11f307286f94a628469dfa8f1ab7f178e39ab18d160551f85d4c681b5ad9e7"
+    },
+    "reproduction__qualify_dataset.py": {
+      "bytes": 66067,
+      "download": "https://github.com/earino/factory-ca-water-rights-inspection-violations/releases/download/v-97e87fd81ab777d5/reproduction__qualify_dataset.py",
+      "hf_path": "reproduction/qualify_dataset.py",
+      "sha256": "bff6d43d0904182e2612c32bab702e41addbf389904a236c209e78be39e37a6b"
+    },
+    "reproduction__recovery_recipes.py": {
+      "bytes": 17609,
+      "download": "https://github.com/earino/factory-ca-water-rights-inspection-violations/releases/download/v-97e87fd81ab777d5/reproduction__recovery_recipes.py",
+      "hf_path": "reproduction/recovery_recipes.py",
+      "sha256": "f64c542fcda232169c95ace17421b45275194b934938c0ea4c9b68e6f844ad0e"
+    },
+    "reproduction__requirements.txt": {
+      "bytes": 160,
+      "download": "https://github.com/earino/factory-ca-water-rights-inspection-violations/releases/download/v-97e87fd81ab777d5/reproduction__requirements.txt",
+      "hf_path": "reproduction/requirements.txt",
+      "sha256": "5c72f3268174d20364624f76680e189c408a05dba2e7b8cfe12d077b3865e7f0"
+    },
+    "reproduction__source.json": {
+      "bytes": 11943,
+      "download": "https://github.com/earino/factory-ca-water-rights-inspection-violations/releases/download/v-97e87fd81ab777d5/reproduction__source.json",
+      "hf_path": "reproduction/source.json",
+      "sha256": "f165d88991bdde191c31ac636dcf7b239f01086f8b4df0a74aee4bc2ade4b8c0"
+    },
+    "reproduction__source_io.py": {
+      "bytes": 5607,
+      "download": "https://github.com/earino/factory-ca-water-rights-inspection-violations/releases/download/v-97e87fd81ab777d5/reproduction__source_io.py",
+      "hf_path": "reproduction/source_io.py",
+      "sha256": "0c60eed4968cd342148efbaac7e4fa98f00708d8e6c14c0929928687b9af1ea3"
+    },
+    "reproduction__train.py": {
+      "bytes": 2500,
+      "download": "https://github.com/earino/factory-ca-water-rights-inspection-violations/releases/download/v-97e87fd81ab777d5/reproduction__train.py",
+      "hf_path": "reproduction/train.py",
+      "sha256": "a3c6bcf13735bc85c52129ded68f839090dffdc266ebc3810dc61b2e6ea5e7e8"
+    },
+    "reproduction__validate.py": {
+      "bytes": 1277,
+      "download": "https://github.com/earino/factory-ca-water-rights-inspection-violations/releases/download/v-97e87fd81ab777d5/reproduction__validate.py",
+      "hf_path": "reproduction/validate.py",
+      "sha256": "b597e7f84fed614e64b4a86fbecbd6ec0145916a24d0d221a796586976418e7b"
+    },
+    "reproduction__validate.sh": {
+      "bytes": 482,
+      "download": "https://github.com/earino/factory-ca-water-rights-inspection-violations/releases/download/v-97e87fd81ab777d5/reproduction__validate.sh",
+      "hf_path": "reproduction/validate.sh",
+      "sha256": "3f06ca48f11c2e05d331b4d8394284925de660c1d4b086d2f8243959e83b7e6d"
+    },
+    "source-checks.json": {
+      "bytes": 7385,
+      "download": "https://github.com/earino/factory-ca-water-rights-inspection-violations/releases/download/v-97e87fd81ab777d5/source-checks.json",
+      "hf_path": "source-checks.json",
+      "sha256": "ba602ac0517c0ea66006f3841a47f449a62c6e8605dd41c2abe9c29e56754d53"
+    },
+    "source-snapshot.tar.gz": {
+      "bytes": 1334646,
+      "download": "https://github.com/earino/factory-ca-water-rights-inspection-violations/releases/download/v-97e87fd81ab777d5/source-snapshot.tar.gz",
+      "hf_path": "source-snapshot.tar.gz",
+      "sha256": "45f02713dde80de889f62f01291430dc7de3741f0adc711c697b00d043b854a5"
+    },
+    "verify_dataset.py": {
+      "bytes": 1276,
+      "download": "https://github.com/earino/factory-ca-water-rights-inspection-violations/releases/download/v-97e87fd81ab777d5/verify_dataset.py",
+      "hf_path": "verify_dataset.py",
+      "sha256": "f4a4bb7f565cdbd075c520621f881876b491eaed91a5e6e70afb31e4753f9834"
+    }
+  },
+  "baseline": {
+    "metrics": {
+      "Validation calendar_identity auc": 0.5101641068690771,
+      "Validation calendar_identity brier": 0.23498036574002323,
+      "Validation full_model auc": 0.8327139861128509,
+      "Validation full_model brier": 0.24790027742956666,
+      "Validation majority_prior auc": 0.5,
+      "Validation majority_prior brier": 0.22827952184584274
+    },
+    "scope": "Existing unmodified runner baseline on public validation only; no holdout scoring"
+  },
+  "configs": [],
+  "dataset": "ca-water-rights-inspection-violations",
+  "documents": [
+    [
+      "README.md",
+      "Loading and reproduction"
+    ],
+    [
+      "evaluation.json",
+      "Measured baseline"
+    ],
+    [
+      "LICENSE.md",
+      "Licence and attribution"
+    ]
+  ],
+  "domain": "California State Water Resources Control Board, Division of Water Rights",
+  "evaluation_use": "retrospective_research",
+  "github_repository": "earino/factory-ca-water-rights-inspection-violations",
+  "hf_repository": "earino/factory-ca-water-rights-inspection-violations",
+  "licenses": {
+    "attribution": "California State Water Resources Control Board",
+    "citation": "California State Water Resources Control Board. (2021). DISCONTINUED - California Water Rights Inspections.",
+    "code": "MIT",
+    "compilation_scope": "Our additional compilation rights only; upstream terms remain in force.",
+    "data_compilation": "CC0-1.0",
+    "source_data": "Other (Public Domain)"
+  },
+  "limitations": [
+    "The publisher has discontinued the file, has not updated it since July 2025, and says it will be removed in the near future; freeze a local copy and record the download date and SHA-256.",
+    "An investigation can have multiple inspections; the earliest-inspection dedupe is required to avoid within-investigation leakage.",
+    "NUM_OF_VIOLATIONS is investigation-level and is not necessarily attributable to the specific inspection.",
+    "Some records are incomplete or not QA/QC'd, and narrative fields are free text.",
+    "Investigator names and narrative summaries exist; exclude them and do not use them as features.",
+    "The early years are sparse; most events are concentrated in 2014-2025.",
+    "Water-right type and status attributes live in separate flat files; the first release should stay within the inspection file rather than add a join.",
+    "The publisher has discontinued the file and states that it has not been updated since July 2025; this is a frozen current snapshot, not a live feed.",
+    "No historical vintages or publication ledger are available. At-event feature availability and training-label timing are unverified; the construction is retrospective research, not a forecasting claim.",
+    "Rows are conditioned on a non-null INVESTIGATION_CLOSURE_DATE and at least one observed NUM_OF_VIOLATIONS; unclosed or all-null investigations are excluded. This selection uses outcome observation availability but not the outcome value.",
+    "NUM_OF_VIOLATIONS is investigation-level. The label uses the maximum across inspections for the investigation, so later inspections can contribute to the label even though features come from the earliest inspection.",
+    "INVESTIGATION_CLOSURE_DATE and NUM_OF_VIOLATIONS are post-outcome and are not shipped as features.",
+    "Blank categorical and numeric feature values are preserved as blanks, not imputed to zero. ASSOCIATED_WR_COUNT is blank when ASSOCIATED_WR_TO_INV is blank.",
+    "Earliest-inspection ties are broken by INSPECTION_ID for deterministic row selection.",
+    "No water-right type or status join is used; the construction stays within the inspection CSV.",
+    "Early years are sparse, so split counts and positive counts may be small.",
+    "No persistence score column is available in this source; references.persistence_column is null.",
+    "No uncertainty interval; observed differences do not establish universal headroom"
+  ],
+  "post": {
+    "paragraphs": [
+      "Will a California water-rights investigation opened from an inspection record produce at least one violation?",
+      "Population: One row per INVESTIGATION_ID: from rows with a valid INSPECTION_DATE, non-empty INVESTIGATION_ID and non-null INVESTIGATION_CLOSURE_DATE, keep the earliest inspection date (ties broken by INSPECTION_ID). Require at least one non-null NUM_OF_VIOLATIONS for the investigation; label from the investigation maximum. Exclude rows with null dates, no investigation link, no closure date or all-null violation counts; record exclusion counts rather than imputing. Apply fixed chronological splits with embargo windows.",
+      "Target: 1 if NUM_OF_VIOLATIONS > 0 for the investigation; 0 if NUM_OF_VIOLATIONS = 0. One row per INVESTIGATION_ID, keeping the earliest INSPECTION_DATE.",
+      "Prediction time: At the earliest valid INSPECTION_DATE for the investigation. Features are inspection and investigation attributes; INVESTIGATION_CLOSURE_DATE and NUM_OF_VIOLATIONS are used only to establish the observed label and are not shipped.",
+      "Splits: Fixed chronological boundaries by earliest INSPECTION_DATE: train <= 2016-12-31; eval 2017-07-01 through 2020-12-31; holdout >= 2021-07-01. Exclude embargo windows 2017-01-01 to 2017-06-30 and 2021-01-01 to 2021-06-30 to let investigation outcomes close before each boundary.",
+      "Outcome horizon: By INVESTIGATION_CLOSURE_DATE; require a non-null closure date so the violation count is observed within the frozen data vintage.",
+      "Inputs: INVESTIGATION_TYPE: Type of investigation associated with the inspection, such as Complaint, Compliance, Unauthorized Diversion, Revocation or Curtailment.; INSPECTION_METHOD: Field or office inspection method.; NUM_POI: Number of points of investigation associated with the investigation.; POI_COUNTY_1: County of the first point of investigation.; POI_SOURCE_1: Waterbody or source of the first point of investigation.; PRIMARY_POI_1: Whether the first point of investigation is the primary point.; INVEST_SECTION_OR_OFFICE: Section or office leading the investigation.; INVESTIGATION_SWEEP: Initiative or sweep under which the investigation was conducted, such as 2014 Drought.; RESOURCE_VALUE_PRIORITY: Priority assigned to the investigation, such as high.; ASSOCIATED_WR_COUNT: Count of non-empty water-right application IDs in ASSOCIATED_WR_TO_INV for the investigation."
+    ],
+    "title": "Ca Water Rights Inspection Violations"
+  },
+  "publication_commits": {
+    "github": "27e4033df449fc194107116e4dea6d9c7fe56961",
+    "huggingface": "c00df39ad57828e482b67fe5738ac50183cc174d"
+  },
+  "qualification": {
+    "gate_version": "1.6.1",
+    "result": "PASSED"
+  },
+  "record_sha256": "2802c33396cce1d2c3acfeb0b088493ea58e3da3001a96b6d3dcaccc99293198",
+  "release_date": "2026-12-18",
+  "release_schema": "factory-1",
+  "release_tag": "v-97e87fd81ab777d5",
+  "schema_version": 1,
+  "site_revision": 1,
+  "source": {
+    "name": "California State Water Resources Control Board, Division of Water Rights",
+    "url": "https://data.ca.gov/@california-state-water-resources-control-board/california-water-rights-inspections/r/dfdb27ec-9cbf-427d-b661-2c7eb61e40eb"
+  },
+  "splits": {
+    "eval": {
+      "rows": 2468
+    },
+    "holdout": {
+      "rows": 2647
+    },
+    "train": {
+      "rows": 3221
+    }
+  },
+  "summary": "Will a California water-rights investigation opened from an inspection record produce at least one violation?",
+  "task_type": "binary-classification",
+  "title": "Ca Water Rights Inspection Violations",
+  "urls": {
+    "catalog": "https://earino.github.io/dataset-factory-site/",
+    "github": "https://github.com/earino/factory-ca-water-rights-inspection-violations",
+    "github_release": "https://github.com/earino/factory-ca-water-rights-inspection-violations/releases/tag/v-97e87fd81ab777d5",
+    "huggingface": "https://huggingface.co/datasets/earino/factory-ca-water-rights-inspection-violations",
+    "huggingface_version": "https://huggingface.co/datasets/earino/factory-ca-water-rights-inspection-violations/tree/v-97e87fd81ab777d5",
+    "version": "https://earino.github.io/factory-ca-water-rights-inspection-violations/versions/v-97e87fd81ab777d5/",
+    "website": "https://earino.github.io/factory-ca-water-rights-inspection-violations/"
+  }
+}
